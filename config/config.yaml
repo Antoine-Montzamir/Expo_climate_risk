@@ -1,0 +1,222 @@
+# ============================================================
+# Climate Risk Framework — Global Configuration
+# ============================================================
+
+project:
+  name: "Corporate Climate Risk Exposure Framework"
+  version: "1.0.0"
+  description: "Data-driven measurement of corporate exposure to climate risks"
+
+# ─── Data ────────────────────────────────────────────────────
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  synthetic_dir: "data/synthetic"
+  models_dir: "models"
+  reports_dir: "reports"
+  n_companies: 1000
+  random_seed: 42
+
+# ─── Sectors (GICS classification) ──────────────────────────
+sectors:
+  - name: "Energy"
+    code: "EN"
+    carbon_intensity: 0.95      # High carbon intensity
+    physical_sensitivity: 0.75
+    transition_sensitivity: 0.90
+  - name: "Materials"
+    code: "MA"
+    carbon_intensity: 0.80
+    physical_sensitivity: 0.65
+    transition_sensitivity: 0.75
+  - name: "Industrials"
+    code: "IN"
+    carbon_intensity: 0.60
+    physical_sensitivity: 0.55
+    transition_sensitivity: 0.65
+  - name: "Utilities"
+    code: "UT"
+    carbon_intensity: 0.85
+    physical_sensitivity: 0.80
+    transition_sensitivity: 0.85
+  - name: "Financials"
+    code: "FI"
+    carbon_intensity: 0.10
+    physical_sensitivity: 0.40
+    transition_sensitivity: 0.50
+  - name: "Real Estate"
+    code: "RE"
+    carbon_intensity: 0.25
+    physical_sensitivity: 0.85
+    transition_sensitivity: 0.45
+  - name: "Information Technology"
+    code: "IT"
+    carbon_intensity: 0.15
+    physical_sensitivity: 0.35
+    transition_sensitivity: 0.30
+  - name: "Health Care"
+    code: "HC"
+    carbon_intensity: 0.20
+    physical_sensitivity: 0.30
+    transition_sensitivity: 0.25
+  - name: "Consumer Staples"
+    code: "CS"
+    carbon_intensity: 0.35
+    physical_sensitivity: 0.60
+    transition_sensitivity: 0.40
+  - name: "Telecommunication"
+    code: "TC"
+    carbon_intensity: 0.20
+    physical_sensitivity: 0.30
+    transition_sensitivity: 0.25
+
+# ─── Geographic Regions ─────────────────────────────────────
+regions:
+  - name: "North America"
+    code: "NA"
+    physical_risk_base: 0.55
+    policy_stringency: 0.60
+  - name: "Europe"
+    code: "EU"
+    physical_risk_base: 0.45
+    policy_stringency: 0.85
+  - name: "Asia Pacific"
+    code: "AP"
+    physical_risk_base: 0.70
+    policy_stringency: 0.55
+  - name: "Latin America"
+    code: "LA"
+    physical_risk_base: 0.65
+    policy_stringency: 0.35
+  - name: "Middle East & Africa"
+    code: "MEA"
+    physical_risk_base: 0.75
+    policy_stringency: 0.25
+  - name: "South Asia"
+    code: "SA"
+    physical_risk_base: 0.80
+    policy_stringency: 0.30
+
+# ─── Physical Risk Parameters ────────────────────────────────
+physical_risk:
+  weights:
+    acute:
+      flood: 0.35
+      storm: 0.35
+      wildfire: 0.30
+    chronic:
+      heat_stress: 0.40
+      sea_level_rise: 0.35
+      drought: 0.25
+  acute_weight: 0.60       # weight of acute vs chronic
+  chronic_weight: 0.40
+
+# ─── Transition Risk Parameters ─────────────────────────────
+transition_risk:
+  weights:
+    policy: 0.35
+    technology: 0.25
+    market: 0.25
+    reputation: 0.15
+
+# ─── Vulnerability Framework (IPCC AR6) ─────────────────────
+vulnerability:
+  exposure_weight: 0.40
+  sensitivity_weight: 0.35
+  adaptive_capacity_weight: 0.25
+  # V = E * S * (1 - AC), then normalised
+  physical_weight: 0.50
+  transition_weight: 0.50
+
+# ─── Risk Level Thresholds ──────────────────────────────────
+risk_levels:
+  low:
+    max: 0.25
+    label: "Low"
+    color: "#2ecc71"
+  medium:
+    min: 0.25
+    max: 0.50
+    label: "Medium"
+    color: "#f39c12"
+  high:
+    min: 0.50
+    max: 0.75
+    label: "High"
+    color: "#e67e22"
+  critical:
+    min: 0.75
+    label: "Critical"
+    color: "#e74c3c"
+
+# ─── NGFS Scenarios ─────────────────────────────────────────
+scenarios:
+  orderly:
+    name: "Net Zero 2050 (Orderly)"
+    temperature_2100: 1.5
+    carbon_price_2030: 75       # $/tCO2
+    carbon_price_2050: 250
+    physical_multiplier: 1.2
+    transition_multiplier: 1.8
+    description: "Early, ambitious, well-managed transition"
+  disorderly:
+    name: "Delayed Transition (Disorderly)"
+    temperature_2100: 1.8
+    carbon_price_2030: 50
+    carbon_price_2050: 600
+    physical_multiplier: 1.5
+    transition_multiplier: 2.5
+    description: "Late, abrupt, poorly managed transition"
+  hot_house:
+    name: "Hot House World (Current Policies)"
+    temperature_2100: 3.0
+    carbon_price_2030: 10
+    carbon_price_2050: 25
+    physical_multiplier: 2.8
+    transition_multiplier: 0.8
+    description: "No new climate policies, high physical risk"
+
+# ─── Monte Carlo Parameters ─────────────────────────────────
+monte_carlo:
+  n_simulations: 10000
+  confidence_level: 0.95      # for VaR / CVaR
+  time_horizons:
+    short_term: 2030
+    medium_term: 2040
+    long_term: 2050
+
+# ─── Model Parameters ───────────────────────────────────────
+models:
+  random_state: 42
+  test_size: 0.20
+  cv_folds: 5
+
+  risk_classifier:
+    model: "xgboost"
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+
+  impact_regressor:
+    model: "gradient_boosting"
+    n_estimators: 200
+    max_depth: 5
+    learning_rate: 0.05
+    subsample: 0.8
+
+  sector_clusterer:
+    algorithm: "kmeans"
+    n_clusters_range: [3, 10]
+    pca_variance_threshold: 0.95
+
+# ─── Visualization ──────────────────────────────────────────
+visualization:
+  figure_dpi: 150
+  figure_size: [12, 8]
+  color_palette: "RdYlGn_r"
+  output_format: "html"
+  map_zoom: 2

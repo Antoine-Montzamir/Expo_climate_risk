@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Data (raw & processed — can be large)
+data/raw/
+data/processed/
+# Keep synthetic directory tracked
+!data/synthetic/
+
+# Models (large binary files)
+models/
+*.joblib
+*.pkl
+*.h5
+
+# Reports
+reports/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+CLAUDE.md
